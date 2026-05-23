@@ -1,0 +1,22 @@
+{
+  "overview": "A luxury hotel website with 5 pages: Homepage, Rooms catalog, Booking system, Amenities showcase, and Contact/About page. Features room browsing with filters, a full booking flow with Stripe checkout, and responsive design for all devices.",
+  "features": [
+    "Homepage with hero banner, featured rooms, highlights, and guest testimonials",
+    "Rooms catalog with 8-12 room listings, filters by type/capacity/price, and individual room detail pages",
+    "Booking system with date picker, guest info form, live price calculation, and Stripe checkout",
+    "Amenities showcase with grid of 8-10 hotel facilities and descriptions",
+    "Contact & About page with hotel info, contact form, map, and policies"
+  ],
+  "category": "hospitality",
+  "tags": [
+    "hotel",
+    "hospitality",
+    "booking",
+    "travel",
+    "luxury",
+    "rooms",
+    "stripe",
+    "e-commerce"
+  ],
+  "last_updated": "2026-04-16T04:08:52.478Z"
+}

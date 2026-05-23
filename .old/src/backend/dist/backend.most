@@ -1,0 +1,88 @@
+// Version: 1.0.0
+type AmenityId__512395267 = Nat;
+type Amenity__902058766 =
+  {
+    description : Text;
+    icon : Text;
+    id : AmenityId__512395267;
+    imageUrl : ?Text;
+    name : Text
+  };
+type BookingId__572944220 = Nat;
+type BookingStatus__866642965 = {#Cancelled; #Confirmed; #Pending};
+type Booking__1057793126 =
+  {
+    checkIn : Text;
+    checkOut : Text;
+    createdAt : Timestamp__301639476;
+    guestEmail : Text;
+    guestName : Text;
+    guestPhone : Text;
+    id : BookingId__572944220;
+    numberOfGuests : Nat;
+    roomId : RoomId__905989824;
+    specialRequests : Text;
+    status : BookingStatus__866642965;
+    stripeSessionId : Text;
+    totalPrice : Nat
+  };
+type ContactInquiry__747766738 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : InquiryId__340326671;
+    message : Text;
+    name : Text;
+    subject : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type InquiryId__340326671 = Nat;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type RoomId__905989824 = Nat;
+type RoomType__529556096 = {#Deluxe; #Presidential; #Standard; #Suite};
+type Room__355553194 =
+  {
+    amenities : [Text];
+    available : Bool;
+    capacityAdults : Nat;
+    capacityChildren : Nat;
+    description : Text;
+    id : RoomId__905989824;
+    imageUrls : [Text];
+    name : Text;
+    pricePerNight : Nat;
+    roomType : RoomType__529556096
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable var _nextAmenityId : Nat;
+  stable var _nextRoomId : Nat;
+  stable amenities :
+    {
+      var root : Node__46230540<AmenityId__512395267, Amenity__902058766>;
+      var size : Nat__490723111
+    };
+  stable bookings :
+    {
+      var root : Node__46230540<BookingId__572944220, Booking__1057793126>;
+      var size : Nat__490723111
+    };
+  stable inquiries :
+    {
+      var root :
+        Node__46230540<InquiryId__340326671, ContactInquiry__747766738>;
+      var size : Nat__490723111
+    };
+  stable rooms :
+    {
+      var root : Node__46230540<RoomId__905989824, Room__355553194>;
+      var size : Nat__490723111
+    }
+};

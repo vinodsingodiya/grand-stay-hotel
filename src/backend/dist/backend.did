@@ -1,0 +1,123 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type Timestamp = int;
+type RoomType = 
+ variant {
+   Deluxe;
+   Presidential;
+   Standard;
+   Suite;
+ };
+type RoomId = nat;
+type Room = 
+ record {
+   amenities: vec text;
+   available: bool;
+   capacityAdults: nat;
+   capacityChildren: nat;
+   description: text;
+   id: RoomId;
+   imageUrls: vec text;
+   name: text;
+   pricePerNight: nat;
+   roomType: RoomType;
+ };
+type InquiryId = nat;
+type CreateInquiryRequest = 
+ record {
+   email: text;
+   message: text;
+   name: text;
+   subject: text;
+ };
+type CreateBookingRequest = 
+ record {
+   checkIn: text;
+   checkOut: text;
+   guestEmail: text;
+   guestName: text;
+   guestPhone: text;
+   numberOfGuests: nat;
+   roomId: RoomId;
+   specialRequests: text;
+   stripeSessionId: text;
+   totalPrice: nat;
+ };
+type ContactInquiry = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   id: InquiryId;
+   message: text;
+   name: text;
+   subject: text;
+ };
+type BookingStatus = 
+ variant {
+   Cancelled;
+   Confirmed;
+   Pending;
+ };
+type BookingId = nat;
+type Booking = 
+ record {
+   checkIn: text;
+   checkOut: text;
+   createdAt: Timestamp;
+   guestEmail: text;
+   guestName: text;
+   guestPhone: text;
+   id: BookingId;
+   numberOfGuests: nat;
+   roomId: RoomId;
+   specialRequests: text;
+   status: BookingStatus;
+   stripeSessionId: text;
+   totalPrice: nat;
+ };
+type AmenityId = nat;
+type Amenity = 
+ record {
+   description: text;
+   icon: text;
+   id: AmenityId;
+   imageUrl: opt text;
+   name: text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  createBooking: (req: CreateBookingRequest) -> (Booking);
+  createCheckoutSession: (bookingId: BookingId, successUrl: text, cancelUrl:
+   text) -> (text);
+  getAmenities: () -> (vec Amenity) query;
+  getAmenity: (id: AmenityId) -> (opt Amenity) query;
+  getAvailableRooms: () -> (vec Room) query;
+  getBooking: (id: BookingId) -> (opt Booking) query;
+  getBookingByStripeSession: (sessionId: text) -> (opt Booking) query;
+  getBookingsByEmail: (email: text) -> (vec Booking) query;
+  getInquiries: () -> (vec ContactInquiry) query;
+  getRoom: (id: RoomId) -> (opt Room) query;
+  getRooms: () -> (vec Room) query;
+  getStripeSessionStatus: (sessionId: text) -> (text);
+  submitInquiry: (req: CreateInquiryRequest) -> (ContactInquiry);
+  updateBookingStatus: (id: BookingId, status: BookingStatus) -> (bool);
+}
